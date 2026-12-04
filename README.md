@@ -2,7 +2,7 @@
 
 Brand Guidance Tool helps NGO volunteers align drafts with organizational terminology, tone and messaging guidelines. In the local Gradio app, select a profile, paste a draft and choose **Check Brand Alignment**. Review the result, highlighted wording and any suggested correction. Keep the original draft and review facts, meaning and publication requirements before using a suggestion.
 
-[Recruiter showcase](docs/index.html) · [Architecture](ARCHITECTURE.md) · [Local deployment](DEPLOYMENT.md) · [Technical evaluation](EVALUATION.md)
+[Showcase](docs/index.html) · [Architecture](ARCHITECTURE.md) · [Local deployment](DEPLOYMENT.md) · [Technical evaluation](EVALUATION.md)
 
 The project began as a freelance tool for NGO volunteer communications. It runs audits locally and revalidates corrections before presenting them for review.
 
