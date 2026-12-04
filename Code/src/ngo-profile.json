@@ -1,0 +1,31 @@
+{
+  "id": "harbor-access-network",
+  "name": "Harbor Access Network",
+  "fictional": true,
+  "description": "A fictional NGO whose volunteers help people take part in community events.",
+  "tone": "Write with warmth, plain language and respect. Critique access barriers and processes without blaming people.",
+  "themes": [
+    "Accessible entrances, seating and directions at community events",
+    "Volunteer briefings and practical access support",
+    "Registration, accommodation requests and participant feedback"
+  ],
+  "meaning_preservation": [
+    "Preserve who does what, dates, times, conditions, eligibility, promises and stated accommodations.",
+    "Preserve quoted wording, a person's own description, legal or medical wording, and named organizations.",
+    "Never invent facts, policies, services or promises."
+  ],
+  "terminology": [
+    {
+      "discouraged": "disabled people",
+      "preferred": "differently abled people",
+      "guideline": "For this fictional organization's general descriptions of the people it serves, use “differently abled people.” Respect quotations and a person's chosen wording.",
+      "context_cues": ["volunteer", "welcome desk", "accessible entrance", "access team", "community event", "community centre", "registration"]
+    },
+    {
+      "discouraged": "handicapped parking",
+      "preferred": "accessible parking",
+      "guideline": "For this fictional organization's event directions, use “accessible parking.” Keep official signs and quotations as written.",
+      "context_cues": ["volunteer", "welcome desk", "accessible entrance", "community event", "community centre", "directions"]
+    }
+  ]
+}

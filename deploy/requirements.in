@@ -1,0 +1,13 @@
+# Baseline-compatible direct dependencies for macOS ARM64 / Python 3.12.
+gradio==5.49.1
+numpy==2.2.6
+ollama==0.5.3
+pytest==8.0.0
+scikit-learn==1.6.1
+sentence-transformers==3.4.1
+sentencepiece==0.2.0
+spacy==3.8.15
+thinc==8.3.13
+torch==2.6.0
+transformers==4.48.3
+en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl

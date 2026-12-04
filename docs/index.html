@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Local brand guidance for nonprofit volunteer communications.">
+  <title>Brand Guidance Tool</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="product.css">
+  <script defer src="recorded-audits.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="architecture.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#introduction">Brand Guidance Tool</a>
+      <div><a href="#audits">Recorded audits</a><a href="#architecture">Architecture</a><a href="#evaluation">Evaluation</a><a href="#source">Source &amp; docs</a></div>
+    </nav>
+  </header>
+  <main>
+    <section id="introduction" class="wrap intro" aria-labelledby="intro-title">
+      <h1 id="intro-title">Brand Guidance Tool</h1>
+      <p class="intro-lead">A local sentence auditor developed for an advocacy nonprofit’s volunteers and communications staff.</p>
+      <p>Volunteers needed to adapt drafts for different policy audiences while preserving their own voice. Staff needed a way to catch off-topic language, unsuitable tone, and wording that conflicted with the organization’s guidance. The tool checks each sentence against the selected profile and explains flagged sentences alongside suggested wording.</p>
+      <p>spaCy segments drafts. BGE embeddings check topic alignment, DeBERTa evaluates tone, and phrase rules check organization-specific wording. Passing sentences bypass generation. Suitable flags can go to a local Llama model through Ollama. Gradio and FastAPI use the same local audit engine.</p>
+    </section>
+
+    <section id="audits" class="wrap lower" aria-labelledby="audit-title">
+      <h2 id="audit-title">Recorded Audits</h2>
+      <p class="section-note">Seven recorded audits use a fictional nonprofit’s communication guidelines.</p>
+      <div id="audit-grid" class="demo-grid" hidden>
+        <div class="brief">
+          <label for="scenario" class="label">Recorded execution</label>
+          <select id="scenario"></select>
+          <p class="label draft-label">Original input</p>
+          <blockquote id="draft"></blockquote>
+        </div>
+        <div class="output" aria-label="Audit result">
+          <div id="result-banner" class="result-banner" role="status"><h3></h3></div>
+          <div id="result-cards"></div>
+          <details class="technical"><summary>Technical Audit Details</summary><p id="audit-metrics"></p><ul id="audit-checks"></ul></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="wrap lower" aria-labelledby="arch-title">
+      <h2 id="arch-title">Interactive System Architecture</h2>
+      <p class="section-note">Hover, focus or select a component to inspect how it works.</p>
+      <div class="architecture-layout">
+        <svg id="architecture-diagram" viewBox="0 0 720 826" role="group" aria-label="Connected audit architecture"></svg>
+        <aside id="component-info" class="component-info" aria-labelledby="component-title">
+          <button id="close-component" type="button" aria-label="Close component information">Close</button>
+          <h3 id="component-title"></h3>
+          <p id="component-description"></p>
+          <p id="component-io"></p>
+          <p id="component-config"></p>
+        </aside>
+      </div>
+      <p class="detail-note">The hybrid NLP pipeline combines semantic similarity, tone classification and deterministic rules with conditional LLM inference. Suggested corrections are revalidated before being presented for human review.</p>
+    </section>
+
+    <section id="application" class="wrap lower" aria-labelledby="application-title">
+      <h2 id="application-title">Application Demonstration</h2>
+      <figure class="demo-recording">
+        <video id="recording" controls playsinline preload="metadata" width="1920" height="1080" aria-describedby="recording-caption">
+          <source src="assets/brand-guidance-tool-demo.mp4" type="video/mp4">
+          Your browser does not support embedded video.
+        </video>
+        <figcaption id="recording-caption">Recording of the local Gradio app. Two pauses before audit submission were removed. Inference plays at its original speed. Chapters match the recorded audits.</figcaption>
+        <div class="recording-chapters" hidden><label for="recording-chapter">Jump to a draft</label><select id="recording-chapter"></select></div>
+      </figure>
+    </section>
+
+    <section id="evaluation" class="wrap lower limits" aria-labelledby="evaluation-title">
+      <h2 id="evaluation-title">Technical Evaluation</h2>
+      <h3>Original project evaluation</h3>
+      <p>The original final report records <strong>67 correct results across 80 cases</strong>, including 38 of 50 expected flags and one false flag across 30 expected passes. Its phrase-rule ablation produced no flags because the mined rule file was missing. These are historical reported results.</p>
+      <h3>Frozen synthetic Cedar Tool Library benchmark</h3>
+      <p>100 pre-annotated requests, with five ambiguous requests excluded from binary detection scoring. Accuracy was 80%, precision 76.47%, recall 94.55%, and F1 84.55%. This benchmark used a fictional tool library and measured the earlier frozen configuration.</p>
+      <div class="table-scroll"><table>
+        <caption>Detection confusion matrix · 95 definitive requests</caption>
+        <thead><tr><th scope="col">Expected</th><th scope="col">Flagged</th><th scope="col">Passed</th></tr></thead>
+        <tbody><tr><th scope="row">Noncompliant</th><td>52</td><td>3</td></tr><tr><th scope="row">Compliant</th><td>16</td><td>24</td></tr></tbody>
+      </table></div>
+      <div class="table-scroll"><table>
+        <caption>Per-filter detection on definitive requests</caption>
+        <thead><tr><th scope="col">Check</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1</th></tr></thead>
+        <tbody><tr><th scope="row">Rule</th><td>100%</td><td>100%</td><td>100%</td></tr><tr><th scope="row">Tone</th><td>73.68%</td><td>63.64%</td><td>68.29%</td></tr><tr><th scope="row">Context</th><td>33.90%</td><td>95.24%</td><td>50%</td></tr></tbody>
+      </table></div>
+      <p>Conditional inference used <strong>180 LLM calls versus 213</strong> in the always-call arm, a 15.49% reduction on that workload. Warm timings include audit checks and generation.</p>
+      <div class="table-scroll"><table>
+        <caption>Warm wall time · median / p95</caption>
+        <thead><tr><th scope="col">Requests</th><th scope="col">Conditional</th><th scope="col">Always-call</th></tr></thead>
+        <tbody><tr><th scope="row">All requests</th><td>2.694 / 8.679 s</td><td>3.012 / 8.667 s</td></tr><tr><th scope="row">Detector-pass</th><td>0.125 / 0.312 s</td><td>1.386 / 2.808 s</td></tr></tbody>
+      </table></div>
+      <p>Context produced 39 false flags on definitive cases. Only 11 of 72 initially flagged sentences received suggestions that passed the configured checks. A passing check establishes neither factual accuracy nor publication readiness.</p>
+      <h3>Engineering &amp; Deployment</h3>
+      <ul>
+        <li>118 repository tests passed locally.</li>
+        <li>Four core FastAPI REST endpoints for health, readiness, profiles, and audits.</li>
+        <li>Containerized inference demonstrated on an earlier Docker image.</li>
+        <li>Local quantized Llama 3.2 execution through Ollama.</li>
+        <li>GitHub Actions workflow for unit and API tests.</li>
+      </ul>
+      <p><a href="technical/deployment.html">Deployment evidence and verification limits</a></p>
+      <p><a href="technical/evaluation.html">Evaluation methodology and limitations</a></p>
+    </section>
+
+    <section id="source" class="wrap lower limits" aria-labelledby="source-title">
+      <h2 id="source-title">Source Code and Documentation</h2>
+      <ul class="source-links">
+        <li><a href="https://github.com/PranavReddy137/Brand-Guidance-Tool">View GitHub Repository</a></li>
+        <li><a href="technical/readme.html">Project guide</a></li>
+        <li><a href="technical/architecture.html">Architecture documentation</a></li>
+        <li><a href="technical/evaluation.html">Evaluation methodology</a></li>
+        <li><a href="technical/deployment.html">Deployment evidence and reproducible setup</a></li>
+      </ul>
+      <p>Gradio, a typed FastAPI contract, pinned dependency manifests, a Dockerfile and an offline-model test workflow are included in the checkout. Run the application locally with the documented environment and model caches.</p>
+    </section>
+  </main>
+</body>
+</html>
