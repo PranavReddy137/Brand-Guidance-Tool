@@ -31,8 +31,23 @@
     if (text) element.textContent = text;
     return element;
   }
+  const stages = [
+    [0, 136, 82, 'INGEST DRAFT'],
+    [136, 186, 210, 'PROFILE AND SENTENCE CHECKS'],
+    [322, 77, 356, 'AGGREGATE'],
+    [399, 350, 395, 'ROUTE AND REVALIDATE'],
+    [749, 77, 770, 'RETURN RESULT']
+  ];
+  for (const [index, [y, height]] of stages.entries()) {
+    diagram.append(svg('rect', {x:0, y, width:720, height, class:index % 2 ? 'stage-bg alt' : 'stage-bg', 'aria-hidden':'true'}));
+    if (index) diagram.append(svg('path', {d:'M0 ' + y + ' H720', stroke:'#d3dcd8', 'aria-hidden':'true'}));
+  }
+  for (const [, , y, label] of stages) {
+    diagram.append(svg('text', {x:32, y, class:'stage-label', 'aria-hidden':'true'}, label));
+  }
+
   const definitions = svg('defs', {});
-  for (const [name, color] of [['flow','#54716e'], ['skip','#1d735b'], ['model','#9b6827'], ['review','#a5523b']]) {
+  for (const [name, color] of [['flow','#53747a'], ['skip','#276d56'], ['model','#9b6827'], ['review','#a34e3c']]) {
     const marker = svg('marker', {id:'arrow-'+name, viewBox:'0 0 10 10', refX:9, refY:5, markerWidth:6, markerHeight:6, orient:'auto'});
     marker.append(svg('path', {d:'M0 0 L10 5 L0 10 z', fill:color}));
     definitions.append(marker);
@@ -40,15 +55,17 @@
   diagram.append(definitions);
   const arrows = [
     ['M113 60 V72 H342 V83'], ['M607 60 V72 H378 V83'], ['M360 131 V151'],
-    ['M202 171 H226 V142 H607 V151'], ['M73 199 V250'],
-    ['M360 199 V219 H113 V250'], ['M607 199 V234 H360 V250'],
-    ['M202 274 H271'], ['M449 274 H518'], ['M607 298 V317 H360 V332'],
-    ['M303 380 V404 H113 V423','skip'], ['M360 380 V423','model'], ['M417 380 V404 H607 V423','review'],
+    ['M202 173 H225 V142 H607 V151'], ['M73 199 V250'],
+    ['M360 199 V222 H113 V250'], ['M360 222 H585 V250'], ['M360 222 V250'],
+    ['M607 199 V236 H405 V250'],
+    ['M113 298 V315 H305 V332'], ['M360 298 V332'], ['M607 298 V315 H415 V332'],
+    ['M303 380 V408 H113 V423','skip'], ['M360 380 V423','model'], ['M417 380 V408 H607 V423','review'],
     ['M303 471 V490 H113 V510','skip'], ['M360 471 V510','model'], ['M449 445 H518','review'],
     ['M113 558 V620 H271','skip'], ['M360 558 V596','model'],
-    ['M449 620 H518','model'], ['M696 620 H709 V534 H449','model'],
-    ['M607 596 V471','review'], ['M360 644 V677','skip'],
-    ['M113 471 H13 V788 H271','skip'], ['M607 471 H716 V788 H449','review'],
+    ['M449 626 H518','model'], ['M696 620 H706 V534 H449','model'],
+    ['M607 596 V471','review'], ['M449 610 H478 V485 H552 V471','review'],
+    ['M360 644 V677','skip'],
+    ['M24 447 H12 V792 H271','skip'], ['M696 447 H716 V792 H449','review'],
     ['M360 725 V765','skip']
   ];
   for (const [d, kind = 'flow'] of arrows) {
@@ -60,8 +77,12 @@
   const description = document.getElementById('component-description');
   const inputOutput = document.getElementById('component-io');
   const config = document.getElementById('component-config');
-  let selected = '';
-  function show(key, reveal = true) {
+  const picker = document.getElementById('component-select');
+  const compactLayout = matchMedia('(max-width: 930px)');
+  let opener;
+  let restoringFocus = false;
+
+  function show(key, source) {
     diagram.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
     diagram.querySelector('[data-node="' + key + '"]').setAttribute('aria-pressed', 'true');
     const [, , lines, body, io, settings] = nodes[key];
@@ -69,25 +90,40 @@
     description.textContent = body;
     inputOutput.textContent = io;
     config.textContent = settings;
-    selected = key;
-    if (reveal) panel.classList.add('component-open');
+    picker.value = key;
+    if (source && !restoringFocus) {
+      opener = source;
+      panel.classList.add('component-open');
+    }
   }
   for (const [key, [x, y, labels]] of Object.entries(nodes)) {
     const button = svg('g', {tabindex:0, role:'button', 'aria-pressed':'false', 'aria-label':labels.join(' '), 'data-node':key});
-    button.append(svg('rect', {x, y, width:178, height:48, rx:9}));
+    button.append(svg('rect', {x, y, width:178, height:48, rx:4}));
     labels.forEach((label, index) => button.append(svg('text', {x:x+89, y:y+(labels.length === 1 ? 30 : 20+index*17), 'text-anchor':'middle'}, label)));
-    button.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') show(key); });
-    button.addEventListener('focus', () => show(key));
-    button.addEventListener('click', () => show(key));
+    button.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse' && !compactLayout.matches) show(key); });
+    button.addEventListener('focus', () => { if (!compactLayout.matches) show(key, button); });
+    button.addEventListener('click', () => show(key, button));
     button.addEventListener('keydown', event => {
-      if (['Enter', ' '].includes(event.key)) { event.preventDefault(); show(key); }
+      if (['Enter', ' '].includes(event.key)) { event.preventDefault(); show(key, button); }
     });
     diagram.append(button);
+    picker.add(new Option(labels.join(' '), key));
   }
-  document.getElementById('close-component').addEventListener('click', () => {
-    const button = diagram.querySelector('[data-node="' + selected + '"]');
-    button.focus({preventScroll:true});
+  picker.addEventListener('change', () => show(picker.value, picker));
+  picker.parentElement.hidden = false;
+
+  function closeInspector() {
     panel.classList.remove('component-open');
+    restoringFocus = true;
+    opener?.focus({preventScroll:true});
+    restoringFocus = false;
+  }
+
+  document.getElementById('close-component').addEventListener('click', closeInspector);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && compactLayout.matches && panel.classList.contains('component-open')) {
+      closeInspector();
+    }
   });
-  show('gate', false);
+  show('gate');
 })();

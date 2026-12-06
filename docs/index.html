@@ -3,121 +3,137 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Local brand guidance for nonprofit volunteer communications.">
+  <meta name="description" content="A local AI/ML engineering case study for nonprofit volunteer communications.">
   <title>Brand Guidance Tool</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="product.css">
-  <script defer src="recorded-audits.js"></script>
-  <script defer src="app.js"></script>
-  <script defer src="architecture.js"></script>
+  <script defer src="technical.js"></script>
 </head>
-<body>
+<body class="home">
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="masthead">
-    <nav class="wrap" aria-label="Main navigation">
-      <a class="brand" href="#introduction">Brand Guidance Tool</a>
-      <div><a href="#audits">Recorded audits</a><a href="#architecture">Architecture</a><a href="#evaluation">Evaluation</a><a href="#source">Source &amp; docs</a></div>
-    </nav>
+    <div class="wrap masthead-inner">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Brand Guidance Tool</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="./" aria-current="page">Overview</a>
+        <a href="audits.html">Recorded Audits</a>
+        <a href="technical/architecture.html">Architecture</a>
+        <a href="demonstration.html">Demonstration</a>
+        <a href="technical/evaluation.html">Evaluation</a>
+        <a href="technical/readme.html">Documentation</a>
+        <a href="https://github.com/PranavReddy137/Brand-Guidance-Tool">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
   </header>
-  <main>
-    <section id="introduction" class="wrap intro" aria-labelledby="intro-title">
-      <h1 id="intro-title">Brand Guidance Tool</h1>
-      <p class="intro-lead">A local sentence auditor developed for an advocacy nonprofit’s volunteers and communications staff.</p>
-      <p>Volunteers needed to adapt drafts for different policy audiences while preserving their own voice. Staff needed a way to catch off-topic language, unsuitable tone, and wording that conflicted with the organization’s guidance. The tool checks each sentence against the selected profile and explains flagged sentences alongside suggested wording.</p>
-      <p>spaCy segments drafts. BGE embeddings check topic alignment, DeBERTa evaluates tone, and phrase rules check organization-specific wording. Passing sentences bypass generation. Suitable flags can go to a local Llama model through Ollama. Gradio and FastAPI use the same local audit engine.</p>
-    </section>
 
-    <section id="audits" class="wrap lower" aria-labelledby="audit-title">
-      <h2 id="audit-title">Recorded Audits</h2>
-      <p class="section-note">Seven recorded audits use a fictional nonprofit’s communication guidelines.</p>
-      <div id="audit-grid" class="demo-grid" hidden>
-        <div class="brief">
-          <label for="scenario" class="label">Recorded execution</label>
-          <select id="scenario"></select>
-          <p class="label draft-label">Original input</p>
-          <blockquote id="draft"></blockquote>
-        </div>
-        <div class="output" aria-label="Audit result">
-          <div id="result-banner" class="result-banner" role="status"><h3></h3></div>
-          <div id="result-cards"></div>
-          <details class="technical"><summary>Technical Audit Details</summary><p id="audit-metrics"></p><ul id="audit-checks"></ul></details>
+  <main id="main-content" tabindex="-1">
+    <section class="hero wrap" id="introduction" aria-labelledby="intro-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Applied NLP · Engineering case study</p>
+        <h1 id="intro-title">Brand Guidance Tool</h1>
+        <p class="hero-lead">A local writing auditor for nonprofit volunteers and communications teams.</p>
+        <p>It checks each sentence for terminology, topic and tone. Local NLP models and rules catch issues first. Eligible flagged sentences can go to Llama for a rewrite that the system checks again before suggesting it.</p>
+        <div class="actions">
+          <a class="button primary" href="audits.html">Explore Recorded Audits <span aria-hidden="true">→</span></a>
+          <a class="button secondary" href="technical/architecture.html">View Architecture</a>
         </div>
       </div>
-    </section>
-
-    <section id="architecture" class="wrap lower" aria-labelledby="arch-title">
-      <h2 id="arch-title">Interactive System Architecture</h2>
-      <p class="section-note">Hover, focus or select a component to inspect how it works.</p>
-      <div class="architecture-layout">
-        <svg id="architecture-diagram" viewBox="0 0 720 826" role="group" aria-label="Connected audit architecture"></svg>
-        <aside id="component-info" class="component-info" aria-labelledby="component-title">
-          <button id="close-component" type="button" aria-label="Close component information">Close</button>
-          <h3 id="component-title"></h3>
-          <p id="component-description"></p>
-          <p id="component-io"></p>
-          <p id="component-config"></p>
-        </aside>
-      </div>
-      <p class="detail-note">The hybrid NLP pipeline combines semantic similarity, tone classification and deterministic rules with conditional LLM inference. Suggested corrections are revalidated before being presented for human review.</p>
-    </section>
-
-    <section id="application" class="wrap lower" aria-labelledby="application-title">
-      <h2 id="application-title">Application Demonstration</h2>
-      <figure class="demo-recording">
-        <video id="recording" controls playsinline preload="metadata" width="1920" height="1080" aria-describedby="recording-caption">
-          <source src="assets/brand-guidance-tool-demo.mp4" type="video/mp4">
-          Your browser does not support embedded video.
-        </video>
-        <figcaption id="recording-caption">Recording of the local Gradio app. Two pauses before audit submission were removed. Inference plays at its original speed. Chapters match the recorded audits.</figcaption>
-        <div class="recording-chapters" hidden><label for="recording-chapter">Jump to a draft</label><select id="recording-chapter"></select></div>
+      <figure class="hero-media">
+        <div class="media-header"><span class="capture-dot" aria-hidden="true"></span> Gradio application <span>Recorded session</span></div>
+        <img src="assets/gradio-audit-still.jpg" alt="The recorded Gradio audit shows a community centre directions draft alongside a Changes Recommended result." width="1280" height="720" fetchpriority="high">
+        <figcaption>Harbor Access Network, the fictional NGO used in the demonstration.</figcaption>
       </figure>
     </section>
 
-    <section id="evaluation" class="wrap lower limits" aria-labelledby="evaluation-title">
-      <h2 id="evaluation-title">Technical Evaluation</h2>
-      <h3>Original project evaluation</h3>
-      <p>The original final report records <strong>67 correct results across 80 cases</strong>, including 38 of 50 expected flags and one false flag across 30 expected passes. Its phrase-rule ablation produced no flags because the mined rule file was missing. These are historical reported results.</p>
-      <h3>Frozen synthetic Cedar Tool Library benchmark</h3>
-      <p>100 pre-annotated requests, with five ambiguous requests excluded from binary detection scoring. Accuracy was 80%, precision 76.47%, recall 94.55%, and F1 84.55%. This benchmark used a fictional tool library and measured the earlier frozen configuration.</p>
-      <div class="table-scroll"><table>
-        <caption>Detection confusion matrix · 95 definitive requests</caption>
-        <thead><tr><th scope="col">Expected</th><th scope="col">Flagged</th><th scope="col">Passed</th></tr></thead>
-        <tbody><tr><th scope="row">Noncompliant</th><td>52</td><td>3</td></tr><tr><th scope="row">Compliant</th><td>16</td><td>24</td></tr></tbody>
-      </table></div>
-      <div class="table-scroll"><table>
-        <caption>Per-filter detection on definitive requests</caption>
-        <thead><tr><th scope="col">Check</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1</th></tr></thead>
-        <tbody><tr><th scope="row">Rule</th><td>100%</td><td>100%</td><td>100%</td></tr><tr><th scope="row">Tone</th><td>73.68%</td><td>63.64%</td><td>68.29%</td></tr><tr><th scope="row">Context</th><td>33.90%</td><td>95.24%</td><td>50%</td></tr></tbody>
-      </table></div>
-      <p>Conditional inference used <strong>180 LLM calls versus 213</strong> in the always-call arm, a 15.49% reduction on that workload. Warm timings include audit checks and generation.</p>
-      <div class="table-scroll"><table>
-        <caption>Warm wall time · median / p95</caption>
-        <thead><tr><th scope="col">Requests</th><th scope="col">Conditional</th><th scope="col">Always-call</th></tr></thead>
-        <tbody><tr><th scope="row">All requests</th><td>2.694 / 8.679 s</td><td>3.012 / 8.667 s</td></tr><tr><th scope="row">Detector-pass</th><td>0.125 / 0.312 s</td><td>1.386 / 2.808 s</td></tr></tbody>
-      </table></div>
-      <p>Context produced 39 false flags on definitive cases. Only 11 of 72 initially flagged sentences received suggestions that passed the configured checks. A passing check establishes neither factual accuracy nor publication readiness.</p>
-      <h3>Engineering &amp; Deployment</h3>
-      <ul>
-        <li>118 repository tests passed locally.</li>
-        <li>Four core FastAPI REST endpoints for health, readiness, profiles, and audits.</li>
-        <li>Containerized inference demonstrated on an earlier Docker image.</li>
-        <li>Local quantized Llama 3.2 execution through Ollama.</li>
-        <li>GitHub Actions workflow for unit and API tests.</li>
-      </ul>
-      <p><a href="technical/deployment.html">Deployment evidence and verification limits</a></p>
-      <p><a href="technical/evaluation.html">Evaluation methodology and limitations</a></p>
+    <section class="results-band" id="evaluation" aria-labelledby="evaluation-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">Frozen synthetic Cedar benchmark</p><h2 id="evaluation-title">Engineering results</h2></div>
+          <a class="arrow-link" href="technical/evaluation.html">Read the full evaluation <span aria-hidden="true">→</span></a>
+        </div>
+        <dl class="result-strip">
+          <div><dt>Detection F1</dt><dd>84.55<span>%</span></dd><dd class="metric-detail">95 definitive requests</dd></div>
+          <div><dt>Detection recall</dt><dd>94.55<span>%</span></dd><dd class="metric-detail">52 of 55 expected flags</dd></div>
+          <div><dt>Fewer LLM calls</dt><dd>15.49<span>%</span></dd><dd class="metric-detail">180 conditional vs. 213 always-call</dd></div>
+          <div><dt>Corrections passed checks</dt><dd>11<span> / 72</span></dd><dd class="metric-detail">Initially flagged sentences, conditional arm</dd></div>
+        </dl>
+        <p class="evidence-note">These measurements come from an earlier frozen Cedar Tool Library configuration. The current NGO recordings show seven individual audit outcomes.</p>
+      </div>
     </section>
 
-    <section id="source" class="wrap lower limits" aria-labelledby="source-title">
-      <h2 id="source-title">Source Code and Documentation</h2>
-      <ul class="source-links">
-        <li><a href="https://github.com/PranavReddy137/Brand-Guidance-Tool">View GitHub Repository</a></li>
-        <li><a href="technical/readme.html">Project guide</a></li>
-        <li><a href="technical/architecture.html">Architecture documentation</a></li>
-        <li><a href="technical/evaluation.html">Evaluation methodology</a></li>
-        <li><a href="technical/deployment.html">Deployment evidence and reproducible setup</a></li>
-      </ul>
-      <p>Gradio, a typed FastAPI contract, pinned dependency manifests, a Dockerfile and an offline-model test workflow are included in the checkout. Run the application locally with the documented environment and model caches.</p>
+    <section class="wrap section-block narrative" id="approach" aria-labelledby="approach-title">
+      <div><p class="eyebrow">The freelance project</p><h2 id="approach-title">Consistent guidance for volunteers writing in their own voice</h2></div>
+      <div class="narrative-copy">
+        <p>An advocacy nonprofit needed volunteers to adapt communications for different policy audiences. Staff needed a consistent way to spot off-topic material, unsuitable tone and wording that conflicted with the organization’s guidance.</p>
+        <p>The tool gives writers a sentence-level explanation and keeps suggested wording separate from the original. Reviewers can see which check flagged the text and decide whether a change preserves the intended message.</p>
+      </div>
+    </section>
+
+    <section class="wrap feature section-block" id="audits" aria-labelledby="audit-title">
+      <div class="section-heading" id="audit-grid">
+        <div><p class="eyebrow">Featured recorded audit</p><h2 id="audit-title">A volunteer briefing</h2></div>
+        <a id="scenario" class="arrow-link" href="audits.html?audit=orientation">Open this audit <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="feature-panel">
+        <div class="compare-grid" id="result-cards">
+          <div><h3 class="panel-label">Original draft</h3><blockquote id="draft">You're an <mark>idiot</mark> if you miss the access briefing.</blockquote></div>
+          <div><h3 class="panel-label">Verified suggestion</h3><blockquote class="suggested">Attendees are strongly encouraged to attend the access briefing.</blockquote></div>
+        </div>
+        <div class="feature-result" id="result-banner">
+          <span class="outcome" data-state="changes">Changes Recommended</span>
+          <p id="audit-checks">The topic and tone checks flagged the original. The suggestion passed terminology, topic, tone and claim-preservation checks.</p>
+          <span class="small mono" id="audit-metrics">1 LLM call</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="engineering-band" id="architecture" aria-labelledby="arch-title">
+      <div class="wrap section-block">
+        <div class="section-heading">
+          <div><p class="eyebrow">System design</p><h2 id="arch-title">Check first. Generate when needed.</h2></div>
+          <a id="close-component" class="arrow-link" href="technical/architecture.html#pipeline">Inspect the architecture <span aria-hidden="true">→</span></a>
+        </div>
+        <ol class="flow-preview" id="architecture-diagram">
+          <li><h3>Segment</h3><p>Gradio and FastAPI send drafts to one engine. spaCy splits text into sentences.</p></li>
+          <li><h3>Check</h3><p>Phrase rules, BGE semantic similarity and DeBERTa tone scoring inform the decision.</p></li>
+          <li><h3>Route</h3><p>Pass unchanged, apply a scoped terminology edit, call local Llama or require human review.</p></li>
+          <li id="component-info"><h3 id="component-title">Revalidate</h3><p id="component-description">Check <span id="component-io">candidate wording</span> and <span id="component-config">protected claims</span> before showing a separate suggestion.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="wrap demo-callout section-block" id="application" aria-labelledby="application-title">
+      <div>
+        <p class="eyebrow">Application demonstration · 1 min 03 sec</p>
+        <h2 id="application-title">Watch the local Gradio workflow</h2>
+        <p id="recording-caption">The recording follows seven fictional NGO drafts from submission to results. Use the chapters to see how the app presents passes, suggestions and unresolved wording.</p>
+        <a id="recording" class="button primary" href="demonstration.html">Watch the recording <span aria-hidden="true">→</span></a>
+      </div>
+      <aside id="recording-chapter"><h3>In the recording</h3><ul><li>Registration and access directions</li><li>Tone and off-topic copy</li><li>A financial guarantee and a mixed draft</li></ul></aside>
+    </section>
+
+    <section class="docs-band" id="source" aria-labelledby="source-title">
+      <div class="wrap section-block docs-preview">
+        <div><p class="eyebrow">Source and reproducibility</p><h2 id="source-title">Project documentation</h2><p>Explore the Gradio workflow, typed FastAPI contract, pinned local setup, earlier Docker execution and offline test workflow.</p></div>
+        <div class="link-list">
+          <a href="technical/readme.html">Project guide <span aria-hidden="true">→</span></a>
+          <a href="technical/evaluation.html">Evaluation methodology <span aria-hidden="true">→</span></a>
+          <a href="technical/deployment.html">Deployment and reproducible setup <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
     </section>
   </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="footer-brand" href="./">Brand Guidance Tool</a>
+      <nav aria-label="Footer navigation">
+        <a href="audits.html">Recorded Audits</a>
+        <a href="technical/readme.html">Project Guide</a>
+        <a href="technical/deployment.html">Deployment</a>
+        <a href="https://github.com/PranavReddy137/Brand-Guidance-Tool">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore seven genuine recorded audits using fictional NGO volunteer communications.">
+  <title>Recorded Audits | Brand Guidance Tool</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="product.css">
+  <script defer src="technical.js"></script>
+  <script defer src="recorded-audits.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body class="interior">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Brand Guidance Tool</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="./">Overview</a>
+        <a href="audits.html" aria-current="page">Recorded Audits</a>
+        <a href="technical/architecture.html">Architecture</a>
+        <a href="demonstration.html">Demonstration</a>
+        <a href="technical/evaluation.html">Evaluation</a>
+        <a href="technical/readme.html">Documentation</a>
+        <a href="https://github.com/PranavReddy137/Brand-Guidance-Tool">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="main-content" tabindex="-1">
+    <header class="page-intro">
+      <p class="eyebrow">Harbor Access Network · Fictional NGO</p>
+      <h1>Recorded Audits</h1>
+      <p>Explore seven drafts submitted to the local Gradio application. Each example pairs the original with the actual outcome, recorded checks and any wording that cleared revalidation.</p>
+    </header>
+
+    <div id="audit-grid" class="audit-layout" hidden>
+      <aside class="audit-picker" aria-label="Choose a recorded example">
+        <h2 id="audit-picker-title">Recorded examples</h2>
+        <div id="audit-options" role="group" aria-labelledby="audit-picker-title"></div>
+        <div class="audit-select">
+          <label for="scenario">Choose an example</label>
+          <select id="scenario"></select>
+        </div>
+      </aside>
+      <article class="audit-workspace" aria-labelledby="audit-name">
+        <header class="audit-header">
+          <div><h2 id="audit-name"></h2><p id="audit-context"></p></div>
+          <div id="result-banner" aria-live="polite"><span class="outcome"></span></div>
+        </header>
+        <p id="audit-summary" class="audit-summary"></p>
+        <div class="compare-grid audit-compare">
+          <section><h3 class="panel-label">Original draft</h3><blockquote id="draft"></blockquote></section>
+          <section><h3 class="panel-label">Suggested wording</h3><div id="result-cards"></div></section>
+        </div>
+        <section id="audit-findings" class="audit-findings" aria-labelledby="audit-findings-title">
+          <h3 id="audit-findings-title">Why the draft was flagged</h3><div id="audit-reasons"></div>
+        </section>
+        <p id="audit-observation" class="callout" hidden></p>
+        <div class="audit-meta">
+          <div id="audit-metrics"></div>
+          <a id="audit-video" class="arrow-link" href="demonstration.html">Watch this chapter <span aria-hidden="true">→</span></a>
+        </div>
+        <details class="technical">
+          <summary>Technical audit details</summary>
+          <div class="detail-body">
+            <p>Checks appear in recorded order. Revalidation can repeat the rule, context and tone checks and add a claim-preservation check.</p>
+            <p id="audit-time"></p>
+            <ul id="audit-checks"></ul>
+          </div>
+        </details>
+      </article>
+    </div>
+    <noscript><p class="callout">The interactive audit selector requires JavaScript. The <a href="demonstration.html">original recording</a> shows all seven executions.</p></noscript>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="footer-brand" href="./">Brand Guidance Tool</a>
+      <nav aria-label="Footer navigation">
+        <a href="audits.html">Recorded Audits</a>
+        <a href="technical/readme.html">Project Guide</a>
+        <a href="technical/deployment.html">Deployment</a>
+        <a href="https://github.com/PranavReddy137/Brand-Guidance-Tool">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

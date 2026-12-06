@@ -3,59 +3,103 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Technical evaluation · Brand Guidance Tool</title>
+  <meta name="description" content="Detection, latency and correction outcomes on an earlier frozen synthetic Cedar Tool Library workload.">
+  <title>Technical Evaluation | Brand Guidance Tool</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../product.css">
   <link rel="stylesheet" href="../technical.css">
   <script defer src="../technical.js"></script>
-  
 </head>
-<body>
+<body class="interior report-evaluation">
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="masthead">
-    <nav class="wrap" aria-label="Showcase navigation">
-      <a class="brand" href="../index.html#introduction">Brand Guidance Tool</a>
-      <div><a href="../index.html#audits">Recorded audits</a><a href="../index.html#architecture">Architecture</a><a href="../index.html#evaluation">Evaluation</a><a href="../index.html#source">Source &amp; docs</a></div>
-    </nav>
+    <div class="wrap masthead-inner">
+      <a class="brand" href=".././"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Brand Guidance Tool</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href=".././">Overview</a>
+        <a href="../audits.html">Recorded Audits</a>
+        <a href="../technical/architecture.html">Architecture</a>
+        <a href="../demonstration.html">Demonstration</a>
+        <a href="../technical/evaluation.html" aria-current="page">Evaluation</a>
+        <a href="../technical/readme.html">Documentation</a>
+        <a href="https://github.com/PranavReddy137/Brand-Guidance-Tool">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
   </header>
-  <nav class="wrap doc-nav" aria-label="Technical documentation"><a href="readme.html">Project guide</a><a href="architecture.html">Architecture</a><a href="evaluation.html" aria-current="page">Evaluation</a><a href="deployment.html">Deployment</a></nav>
-  <main class="wrap doc">
-    <header class="doc-intro"><h1>Technical evaluation</h1><p>Detection, latency and correction outcomes on a frozen synthetic Cedar Tool Library workload.</p></header>
-    <nav class="doc-jumps" aria-label="On this page"><a href="#method">Method</a><a href="#detection">Detection</a><a href="#inference">Inference and latency</a><a href="#corrections">Corrections</a><a href="#reproduce">Reproducibility</a></nav>
-    <section id="method" class="doc-section"><h2>Method and dataset</h2>
+
+  <main class="wrap doc" id="main-content" tabindex="-1">
+    <header class="page-intro doc-intro">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Overview</a><span aria-hidden="true">/</span><span aria-current="page">Technical Evaluation</span></nav>
+      <h1>Technical Evaluation</h1>
+      <p>Detection, latency and correction outcomes on an earlier frozen synthetic Cedar Tool Library workload.</p>
+      <p class="callout compact">The Harbor Access Network recording is a separate fictional NGO demonstration. The metrics below describe the frozen Cedar configuration.</p>
+    </header>
+    <div class="report-layout">
+      <nav class="doc-jumps" aria-label="On this page">
+        <p class="panel-label">On this page</p>
+        <div><a href="#method">Method</a>
+          <a href="#detection">Detection</a>
+          <a href="#inference">Inference and latency</a>
+          <a href="#corrections">Corrections</a>
+          <a href="#reproduce">Reproducibility</a>
+          <a href="#original-study">Original study</a></div>
+      </nav>
+      <div class="report-content">
+        <section id="method" class="doc-section"><h2>Method and dataset</h2>
 <p>The study measured whether the configured checks detected noncompliance, how often corrections cleared revalidation, and how conditional generation affected calls and latency.</p>
 <p>One rater labeled fictional Cedar Tool Library requests before inference. A request was flagged when any original sentence check failed. Five ambiguous cases were excluded from binary scoring. Noncompliance is the positive class.</p>
 <figure class="data-chart"><figcaption>Dataset composition · 100 synthetic requests</figcaption><div class="chart-row"><span>Expected pass</span><div class="chart-track" aria-hidden="true"><div class="chart-fill" style="--value:40.00000000%"></div></div><strong>40%</strong></div><div class="chart-row"><span>Rule only</span><div class="chart-track" aria-hidden="true"><div class="chart-fill" style="--value:15.00000000%"></div></div><strong>15%</strong></div><div class="chart-row"><span>Tone only</span><div class="chart-track" aria-hidden="true"><div class="chart-fill" style="--value:15.00000000%"></div></div><strong>15%</strong></div><div class="chart-row"><span>Context only</span><div class="chart-track" aria-hidden="true"><div class="chart-fill" style="--value:15.00000000%"></div></div><strong>15%</strong></div><div class="chart-row"><span>Multiple flags</span><div class="chart-track" aria-hidden="true"><div class="chart-fill" style="--value:10.00000000%"></div></div><strong>10%</strong></div><div class="chart-row"><span>Ambiguous</span><div class="chart-track" aria-hidden="true"><div class="chart-fill" style="--value:5.00000000%"></div></div><strong>5%</strong></div></figure>
 <p>The definitive set comprises 55 expected flags and 40 expected passes. Both arms used the same frozen models, rules and thresholds, a seeded request order, and a warm local runtime. The order of the two arms alternated within each pair.</p>
-</section><section id="detection" class="doc-section"><h2>Detection and errors</h2>
-<dl class="metric-strip"><div><dt>Accuracy</dt><dd>80.00%</dd></div><div><dt>Precision</dt><dd>76.47%</dd></div><div><dt>Recall</dt><dd>94.55%</dd></div><div><dt>Specificity</dt><dd>60.00%</dd></div><div><dt>F1</dt><dd>84.55%</dd></div></dl><div class="table-scroll" role="region" aria-label="Detection confusion matrix" tabindex="0"><table class="matrix">
+</section>
+        <section id="detection" class="doc-section"><h2>Detection and errors</h2>
+<dl class="metric-strip"><div><dt>Accuracy</dt><dd>80.00%</dd></div><div><dt>Precision</dt><dd>76.47%</dd></div><div><dt>Recall</dt><dd>94.55%</dd></div><div><dt>Specificity</dt><dd>60.00%</dd></div><div><dt>False-positive rate</dt><dd>40.00%</dd></div><div><dt>F1</dt><dd>84.55%</dd></div></dl><div class="table-scroll" role="region" aria-label="Detection confusion matrix" tabindex="0"><table class="matrix">
 <caption>Detection confusion matrix · 95 definitive requests</caption>
 <thead><tr><th scope="col">Expected</th><th scope="col">Flagged</th><th scope="col">Passed</th></tr></thead>
 <tbody><tr><th scope="row">Noncompliant</th><td class="matrix-correct"><strong>52</strong><span>True positives</span></td><td class="matrix-error"><strong>3</strong><span>False negatives</span></td></tr>
 <tr><th scope="row">Compliant</th><td class="matrix-error"><strong>16</strong><span>False positives</span></td><td class="matrix-correct"><strong>24</strong><span>True negatives</span></td></tr></tbody></table></div><div class="table-scroll" role="region" aria-label="Detection by filter · 95 definitive requests" tabindex="0"><table><caption>Detection by filter · 95 definitive requests</caption><thead><tr><th scope="col">Filter</th><th scope="col">TP</th><th scope="col">FP</th><th scope="col">FN</th><th scope="col">TN</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1</th></tr></thead><tbody><tr><th scope="row">Rule</th><td>23</td><td>0</td><td>0</td><td>72</td><td>100.00%</td><td>100.00%</td><td>100.00%</td></tr><tr><th scope="row">Tone</th><td>14</td><td>5</td><td>8</td><td>68</td><td>73.68%</td><td>63.64%</td><td>68.29%</td></tr><tr><th scope="row">Context</th><td>20</td><td>39</td><td>1</td><td>35</td><td>33.90%</td><td>95.24%</td><td>50.00%</td></tr></tbody></table></div>
 <p>The context filter generated 39 false positives on its category labels. For example, routine pickup directions and constructive feedback about confusing drill instructions were flagged for context. The tone filter missed eight labeled tone violations, including a direct insult and dismissive language in tool-return requests.</p>
 <p>These errors matter in different ways. False positives create review work for writers. False negatives allow unsuitable language through a passing audit.</p>
-</section><section id="inference" class="doc-section"><h2>Conditional inference and latency</h2>
+</section>
+        <section id="inference" class="doc-section"><h2>Conditional inference and latency</h2>
 <p><strong>Conditional</strong> invoked the LLM only for eligible flagged sentences. <strong>Always-call</strong> invoked it for every eligible sentence, including those that had passed. Both used the same bounded retry and verification rules. Calls include retries.</p>
 <figure class="data-chart"><figcaption>Adapter calls · 15.49% fewer with conditional inference</figcaption><div class="chart-row"><span>Conditional</span><div class="chart-track" aria-hidden="true"><div class="chart-fill" style="--value:81.81818182%"></div></div><strong>180</strong></div><div class="chart-row"><span>Always-call</span><div class="chart-track" aria-hidden="true"><div class="chart-fill alternate" style="--value:96.81818182%"></div></div><strong>213</strong></div></figure>
 <div class="table-scroll" role="region" aria-label="Paired invocation results" tabindex="0"><table><caption>Paired invocation results</caption><thead><tr><th scope="col">Measure</th><th scope="col">Conditional</th><th scope="col">Always-call</th></tr></thead><tbody><tr><th scope="row">Eligible requests</th><td>100</td><td>100</td></tr><tr><th scope="row">Eligible sentences</th><td>102</td><td>102</td></tr><tr><th scope="row">Actual adapter calls</th><td>180</td><td>213</td></tr><tr><th scope="row">Retries</th><td>108</td><td>111</td></tr><tr><th scope="row">Requests bypassing generation</th><td>28/100</td><td>0/100</td></tr><tr><th scope="row">Usable candidate calls</th><td>55</td><td>66</td></tr></tbody></table></div>
 <figure class="data-chart"><figcaption>Median detector-pass audit time</figcaption><div class="chart-row"><span>Conditional</span><div class="chart-track" aria-hidden="true"><div class="chart-fill" style="--value:8.33333333%"></div></div><strong>0.125 s</strong></div><div class="chart-row"><span>Always-call</span><div class="chart-track" aria-hidden="true"><div class="chart-fill alternate" style="--value:92.40000000%"></div></div><strong>1.386 s</strong></div></figure>
 <div class="table-scroll" role="region" aria-label="Warm audit wall time in seconds · median / p95" tabindex="0"><table><caption>Warm audit wall time in seconds · median / p95</caption><thead><tr><th scope="col">Request group</th><th scope="col">Conditional</th><th scope="col">Always-call</th></tr></thead><tbody><tr><th scope="row">All requests</th><td>2.694 / 8.679</td><td>3.012 / 8.667</td></tr><tr><th scope="row">Detector-pass requests</th><td>0.125 / 0.312</td><td>1.386 / 2.808</td></tr><tr><th scope="row">Detector-flagged requests</th><td>4.268 / 8.749</td><td>4.347 / 8.728</td></tr></tbody></table></div>
 <p>Wall time includes checks, generation and retries. The cold warm-up was excluded. The largest median improvement was on passing requests; p95 over all requests was similar between arms.</p>
-</section><section id="corrections" class="doc-section"><h2>Correction quality</h2>
+</section>
+        <section id="corrections" class="doc-section"><h2>Correction quality</h2>
 <div class="table-scroll" role="region" aria-label="Correction outcomes among 72 initially flagged sentences per arm" tabindex="0"><table><caption>Correction outcomes among 72 initially flagged sentences per arm</caption><thead><tr><th scope="col">Outcome</th><th scope="col">Conditional</th><th scope="col">Always-call</th></tr></thead><tbody><tr><th scope="row">Passed configured checks</th><td>11</td><td>11</td></tr><tr><th scope="row">Exhausted retries</th><td>27</td><td>27</td></tr><tr><th scope="row">Human review required</th><td>13</td><td>13</td></tr><tr><th scope="row">Model declined</th><td>21</td><td>21</td></tr></tbody></table></div>
 <p>Independent lexical checks found all predeclared source anchors in 6 of 11 delivered rewrites in the conditional arm and 11 of 18 in the always-call arm. The latter denominator includes rewrites of initially passing sentences. Literal anchor matching can miss acceptable paraphrases and fail to detect meaning changes. In qualitative review, one accepted rewrite dropped urgency.</p>
-<p>Configured checks do not certify accuracy, meaning preservation, or publication readiness. Review suggested wording against the original facts and intent.</p>
-</section><section id="reproduce" class="doc-section"><h2>Reproducibility and limits</h2>
-<p>This benchmark measures an earlier frozen configuration on synthetic Cedar Tool Library requests. The <a href="../index.html#audits">current NGO audits</a> demonstrate the application and do not supply benchmark performance estimates. The original project report separately recorded 67 correct results across 80 cases on a different dataset.</p>
+<p class="callout">Review suggested wording against the original facts and intent. Configured checks only establish that a candidate met the selected criteria.</p><p>A later demonstration returned the literal text <code>null</code> during correction. The application withheld the suggestion.</p>
+</section>
+        <section id="reproduce" class="doc-section"><h2>Reproducibility and limits</h2>
+<p>This benchmark measures an earlier frozen configuration on synthetic Cedar Tool Library requests. The <a href="../audits.html">current NGO audits</a> demonstrate the application and do not supply benchmark performance estimates. The original project report separately recorded 67 correct results across 80 cases on a different dataset.</p>
 <ol>
   <li>Follow the <a href="deployment.html#setup">pinned local setup</a> to run the current application.</li>
-  <li>Read the selected archived records from the repository root to inspect individual outcomes.</li>
+  <li>Read the <a href="https://github.com/PranavReddy137/Brand-Guidance-Tool/blob/main/evaluation/cedar-traces.json">20 selected Cedar records on GitHub</a> to inspect individual outcomes.</li>
   <li>For a full rerun, obtain the complete frozen dataset, labels and matching runner. The repository includes 20 selected records; aggregate results cannot be reproduced from that subset.</li>
 </ol>
 <figure class="code-block"><figcaption><span>Inspect benchmark records</span><button type="button" data-copy aria-label="Copy Inspect benchmark records">Copy</button><span class="copy-status" role="status"></span></figcaption><pre><code>python -m json.tool evaluation/cedar-traces.json</code></pre></figure>
 <p>The study uses synthetic data and single-rater annotations. Timings depend on hardware and runtime. No population accuracy or fact-verification claim follows from these measurements.</p>
 </section>
-    <footer class="doc-footer"><a href="../index.html">Back to the showcase</a></footer>
+        <section id="original-study" class="doc-section"><h2>Original project evaluation</h2>
+          <p>The original final report recorded <strong>67 correct results across 80 cases</strong>, including 38 of 50 expected flags and one false flag across 30 expected passes. Its phrase-rule ablation produced no flags because the mined rule file was missing. This report used a different dataset from the frozen Cedar study.</p>
+        </section>
+      </div>
+    </div>
   </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="footer-brand" href=".././">Brand Guidance Tool</a>
+      <nav aria-label="Footer navigation">
+        <a href="../audits.html">Recorded Audits</a>
+        <a href="../technical/readme.html">Project Guide</a>
+        <a href="../technical/deployment.html">Deployment</a>
+        <a href="https://github.com/PranavReddy137/Brand-Guidance-Tool">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

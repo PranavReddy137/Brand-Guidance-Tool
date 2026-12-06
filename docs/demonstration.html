@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Watch the genuine offline Gradio recording and jump to each of its seven recorded audit chapters.">
+  <title>Application Demonstration | Brand Guidance Tool</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="product.css">
+  <script defer src="technical.js"></script>
+  <script defer src="recorded-audits.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body class="interior">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Brand Guidance Tool</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="./">Overview</a>
+        <a href="audits.html">Recorded Audits</a>
+        <a href="technical/architecture.html">Architecture</a>
+        <a href="demonstration.html" aria-current="page">Demonstration</a>
+        <a href="technical/evaluation.html">Evaluation</a>
+        <a href="technical/readme.html">Documentation</a>
+        <a href="https://github.com/PranavReddy137/Brand-Guidance-Tool">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="main-content" tabindex="-1">
+    <header class="page-intro">
+      <p class="eyebrow">Captured Gradio session</p>
+      <h1>Application Demonstration</h1>
+      <p>Watch the local app audit drafts for Harbor Access Network, a fictional nonprofit. The video shows an earlier execution. Playback and chapter selection replay that captured session.</p>
+    </header>
+    <div id="player" class="video-layout">
+      <figure class="demo-recording">
+        <video id="recording" controls playsinline preload="metadata" poster="assets/gradio-audit-still.jpg" width="1920" height="1080" aria-describedby="recording-caption">
+          <source src="assets/brand-guidance-tool-demo.mp4" type="video/mp4">
+          <a href="assets/brand-guidance-tool-demo.mp4">Open the Gradio recording</a>
+        </video>
+        <figcaption id="recording-caption">Two pauses before submission were removed. Inference plays at its original speed. All seven chapters correspond to the <a href="audits.html">recorded audits</a>.</figcaption>
+      </figure>
+      <section class="chapter-panel" aria-labelledby="chapter-title">
+        <header><h2 id="chapter-title">Chapters</h2><span class="mono">1:03</span></header>
+        <ol id="recording-chapter"></ol>
+        <noscript><p class="small">Use the video controls to seek to 0:03, 0:08, 0:15, 0:24, 0:29, 0:40 or 0:54.</p></noscript>
+      </section>
+    </div>
+    <section class="section-block demo-notes">
+      <h2>What the session shows</h2>
+      <p>A registration reminder passes with zero LLM calls. A terminology correction uses an organization-authored replacement, while a briefing example uses one local Llama call. The guarantee, off-topic recommendation and mixed draft show why the interface keeps unresolved wording visible for human review.</p>
+      <a class="arrow-link" href="audits.html">Compare drafts and results <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="footer-brand" href="./">Brand Guidance Tool</a>
+      <nav aria-label="Footer navigation">
+        <a href="audits.html">Recorded Audits</a>
+        <a href="technical/readme.html">Project Guide</a>
+        <a href="technical/deployment.html">Deployment</a>
+        <a href="https://github.com/PranavReddy137/Brand-Guidance-Tool">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
